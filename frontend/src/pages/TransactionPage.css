@@ -1,0 +1,57 @@
+.tx-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px;
+}
+
+.tx-card h2 {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 12px;
+}
+
+.tx-empty {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.tx-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.tx-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+}
+
+.tx-item:last-child {
+    border-bottom: none;
+}
+
+.tx-title {
+    font-weight: 500;
+    color: var(--navy);
+}
+
+.tx-sub {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 2px;
+}
+
+.tx-in {
+    font-weight: 600;
+    color: var(--emerald-dark);
+}
+
+.tx-out {
+    font-weight: 600;
+    color: var(--navy);
+}

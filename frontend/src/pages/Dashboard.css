@@ -1,0 +1,119 @@
+.dash-page {
+    min-height: 100vh;
+    background: var(--bg);
+}
+
+/* Top Navbar */
+.dash-nav {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.dash-brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--navy);
+    letter-spacing: -0.01em;
+}
+
+.dash-links {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.dash-tab {
+    background: transparent;
+    border: none;
+    padding: 7px 14px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--muted);
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+
+.dash-tab:hover {
+    color: var(--navy);
+    background: var(--bg);
+}
+
+.dash-tab.active {
+    color: var(--blue);
+    background: #eff6ff;
+    font-weight: 600;
+}
+
+.dash-nav-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--navy);
+}
+
+.dash-logout {
+    padding: 6px 12px;
+    border: 1px solid var(--input-border);
+    border-radius: 6px;
+    background: #ffffff;
+    color: var(--navy);
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.15s ease;
+}
+
+.dash-logout:hover {
+    background: var(--bg);
+}
+
+/* Main Content Area */
+.dash-container {
+    max-width: 680px;
+    margin: 32px auto;
+    padding: 0 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* Mobile Layout */
+@media (max-width: 600px) {
+    .dash-nav {
+        flex-wrap: wrap;
+        padding: 12px 16px;
+        gap: 10px;
+    }
+
+    .dash-links {
+        order: 3;
+        width: 100%;
+        justify-content: space-between;
+        padding-top: 8px;
+        border-top: 1px solid var(--border);
+    }
+
+    .dash-tab {
+        flex: 1;
+        text-align: center;
+        padding: 8px 6px;
+    }
+
+    .dash-container {
+        margin: 20px auto;
+    }
+}
