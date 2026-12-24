@@ -1,6 +1,9 @@
+
 import { useState } from 'react';
 import AuthPage from './pages/AuthPage';
 import Dashboard from './pages/Dashboard';
+import RagChatBot from './pages/components/RagChatBot';
+import './App.css';
 
 export default function App() {
   const [session, setSession] = useState(() => {
@@ -22,5 +25,12 @@ export default function App() {
     return <AuthPage onAuthSuccess={handleAuthSuccess} />;
   }
 
-  return <Dashboard session={session} onLogout={handleLogout} />;
+  return (
+    <>
+      <Dashboard session={session} onLogout={handleLogout} />
+      <div className='bot-container'>
+        <RagChatBot />
+      </div>
+    </>
+  );
 }

@@ -44,3 +44,10 @@
 .btn-blue:hover {
   background: var(--blue-hover);
 }
+
+.bot-container {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 9999;
+}

@@ -2,9 +2,10 @@ import { useEffect, useState } from 'react';
 import BalancePage from './BalancePage';
 import TransferPage from './TransferPage';
 import TransactionsPage from './TransactionPage';
+
 import './Dashboard.css';
 
-const API_URL = import.meta.env.VITE_API_URL;
+const API_URL = import.meta.env.VITE_API_URL.replace(/\/+$/, '');
 
 export default function Dashboard({ session, onLogout }) {
     const [activePage, setActivePage] = useState('balance');
@@ -81,6 +82,8 @@ export default function Dashboard({ session, onLogout }) {
                     <TransactionsPage transactions={transactions} accountId={account?.id} />
                 )}
             </main>
+
         </div>
+
     );
 }
