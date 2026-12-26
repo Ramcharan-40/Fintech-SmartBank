@@ -1,8 +1,13 @@
-
 import { useState } from 'react';
 import './AuthPage.css';
 
 const API_URL = import.meta.env.VITE_API_URL.replace(/\/+$/, '');
+
+const FEATURES = [
+    ['↗', 'Money transfers', 'Send demo money between test accounts.'],
+    ['▤', 'Transaction history', 'See balances and past transfers.'],
+    ['✦', 'AI assistant', 'Ask about sample policies by chat or voice.'],
+];
 
 export default function AuthPage({ onAuthSuccess }) {
     const [isSignup, setIsSignup] = useState(false);
@@ -11,8 +16,6 @@ export default function AuthPage({ onAuthSuccess }) {
     const [password, setPassword] = useState('');
     const [error, setError] = useState('');
     const [loading, setLoading] = useState(false);
-    const [emailStatus, setEmailStatus] = useState('');
-    const [emailMessage, setEmailMessage] = useState('');
 
     async function sendRequest(path, body) {
         setError('');
@@ -57,25 +60,14 @@ export default function AuthPage({ onAuthSuccess }) {
         }
     }
 
-    function handleDemo() {
-        sendRequest('/api/auth/login', {
-            email: 'alice@test.com',
-            password: 'password123',
-        });
-    }
-
     return (
-        <div className="auth-page">
-
-            {/* LEFT INFORMATION PANEL */}
-            <section className="auth-info-panel">
-
+        <main className="auth-page">
+            <header className="auth-header">
                 <div className="auth-logo">
                     <svg
-                        width="42"
-                        height="42"
                         viewBox="0 0 100 100"
                         fill="none"
+                        aria-hidden="true"
                     >
                         <path
                             d="M46 18 L18 28 V52 C18 70 31 82 46 88 C61 82 74 70 74 52 V28 L46 18 Z"
@@ -97,196 +89,117 @@ export default function AuthPage({ onAuthSuccess }) {
                             fill="#00C278"
                         />
                     </svg>
-
                     <span className="auth-logo-text">SmartBank</span>
+                    <span className="auth-badge">Demo</span>
                 </div>
+            </header>
 
-                <div className="auth-info-content">
+            <div className="auth-shell">
+                <section className="auth-info-panel">
 
-                    <span className="auth-tagline">
-                        BANKING MADE SMARTER
-                    </span>
+                    <div className="auth-info-content">
+                        <h1>Simple banking, <span>clearly shown.</span></h1>
+                        <p className="auth-description">
+                            A student project that demonstrates a modern digital banking app.
+                        </p>
 
-                    <h1>
-                        Your money.
-                        <br />
-                        Your control.
-                        <br />
-                        <span>Your future.</span>
-                    </h1>
-
-                    <p className="auth-description">
-                        Experience smarter banking with secure,
-                        seamless and effortless money management.
-                        Your financial journey starts here.
-                    </p>
-
-                    <div className="auth-features">
-
-                        <div className="auth-feature">
-                            <div className="feature-icon">↗</div>
-
-                            <div>
-                                <h3>Instant Transfers</h3>
-                                <p>
-                                    Send money quickly and easily.
-                                </p>
-                            </div>
-                        </div>
-
-                        <div className="auth-feature">
-                            <div className="feature-icon">◈</div>
-
-                            <div>
-                                <h3>Secure Banking</h3>
-                                <p>
-                                    Your transactions stay protected.
-                                </p>
-                            </div>
-                        </div>
-
-                        <div className="auth-feature">
-                            <div className="feature-icon">▤</div>
-
-                            <div>
-                                <h3>Track Your Spending</h3>
-                                <p>
-                                    Keep your finances organized.
-                                </p>
-                            </div>
-                        </div>
-
+                        <ul className="auth-features">
+                            {FEATURES.map(([icon, title, text]) => (
+                                <li key={title} className="auth-feature">
+                                    <span className="feature-icon" aria-hidden="true">{icon}</span>
+                                    <div>
+                                        <h3>{title}</h3>
+                                        <p>{text}</p>
+                                    </div>
+                                </li>
+                            ))}
+                        </ul>
                     </div>
-                </div>
 
-                <p className="auth-info-footer">
-                    © 2026 SmartBank. Banking built around you.
-                </p>
+                </section>
 
-            </section>
-
-            {/* RIGHT LOGIN PANEL */}
-            <section className="auth-form-panel">
-
-                <div className="auth-card">
-
-                    <div className="auth-card-heading">
-                        <span className="auth-welcome">
-                            {isSignup ? 'GET STARTED' : 'WELCOME BACK'}
-                        </span>
-
+                <section className="auth-form-panel">
+                    <div className="auth-card">
                         <h2 className="auth-title">
-                            {isSignup ? 'Create account' : 'Log in'}
+                            {isSignup ? 'Open a demo account' : 'Log in'}
                         </h2>
 
-                        <p className="auth-subtitle">
-                            {isSignup
-                                ? 'Create your SmartBank account to get started.'
-                                : 'Enter your details to access your account.'}
-                        </p>
-                    </div>
+                        {error && <p className="auth-error" role="alert">{error}</p>}
 
-                    {error && (
-                        <p className="auth-error">{error}</p>
-                    )}
+                        <form onSubmit={handleSubmit} className="auth-form">
+                            {isSignup && (
+                                <div className="auth-field">
+                                    <label htmlFor="auth-name">Name</label>
+                                    <input
+                                        id="auth-name"
+                                        type="text"
+                                        autoComplete="off"
+                                        required
+                                        value={name}
+                                        onChange={(e) => setName(e.target.value)}
+                                        placeholder="Test User"
+                                    />
+                                </div>
+                            )}
 
-                    <form onSubmit={handleSubmit} className="auth-form">
-
-                        {isSignup && (
                             <div className="auth-field">
-                                <label>Full name</label>
-
+                                <label htmlFor="auth-email">{isSignup ? 'Test email' : 'Email'}</label>
                                 <input
-                                    type="text"
+                                    id="auth-email"
+                                    type="email"
+                                    autoComplete="username"
                                     required
-                                    value={name}
-                                    onChange={(e) => setName(e.target.value)}
-                                    placeholder="Alice Sharma"
+                                    value={email}
+                                    onChange={(e) => setEmail(e.target.value)}
+                                    placeholder="you@example.com"
                                 />
                             </div>
-                        )}
 
-                        <div className="auth-field">
-                            <label>Email address</label>
+                            <div className="auth-field">
+                                <label htmlFor="auth-password">{isSignup ? 'New test password' : 'Password'}</label>
+                                <input
+                                    id="auth-password"
+                                    type="password"
+                                    autoComplete={isSignup ? 'new-password' : 'current-password'}
+                                    required
+                                    value={password}
+                                    onChange={(e) => setPassword(e.target.value)}
+                                    placeholder="Demo password only"
+                                />
+                            </div>
 
-                            <input
-                                type="email"
-                                required
-                                value={email}
-                                onChange={(e) => setEmail(e.target.value)}
-                                placeholder="alice@test.com"
-                            />
-                        </div>
-
-                        <div className="auth-field">
-                            <label>Password</label>
-
-                            <input
-                                type="password"
-                                required
-                                value={password}
-                                onChange={(e) => setPassword(e.target.value)}
-                                placeholder="Enter your password"
-                            />
-                        </div>
-
-                        <button
-                            type="submit"
-                            disabled={loading}
-                            className="auth-submit"
-                        >
-                            {loading
-                                ? 'Please wait...'
-                                : isSignup
-                                    ? 'Create account'
-                                    : 'Continue'}
-                        </button>
-
-                    </form>
-
-                    <div className="auth-divider">
-                        <span>OR</span>
-                    </div>
-
-                    <div className="auth-footer">
-
-                        <button
-                            type="button"
-                            onClick={handleDemo}
-                            disabled={loading}
-                            className="auth-link-demo"
-                        >
-                            Try demo account
-                        </button>
-
-                        <p>
-                            {isSignup
-                                ? 'Already have an account?'
-                                : "Don't have an account?"}
-
-                            <button
-                                type="button"
-                                onClick={() => {
-                                    setIsSignup(!isSignup);
-                                    setError('');
-                                }}
-                                className="auth-link-switch"
-                            >
-                                {isSignup ? 'Log in' : 'Sign up'}
+                            <button type="submit" disabled={loading} className="auth-submit">
+                                {loading ? 'Please wait...' : isSignup ? 'Create account' : 'Log in'}
                             </button>
+                        </form>
+
+                        <div className="auth-footer">
+                            <p>
+                                {isSignup ? 'Already have an account?' : "Don't have an account?"}
+                                <button
+                                    type="button"
+                                    onClick={() => {
+                                        setIsSignup(!isSignup);
+                                        setError('');
+                                    }}
+                                    className="auth-link-switch"
+                                >
+                                    {isSignup ? 'Log in' : 'Sign up'}
+                                </button>
+                            </p>
+                        </div>
+
+                        <p className="auth-notice" role="note">
+                            <strong>Student demo. Not a real bank.</strong>
+                            Do not enter real bank details or a password you use elsewhere.
                         </p>
-
                     </div>
+                </section>
+            </div>
 
-                    <p className="auth-security-note">
-                        <span>◈</span>
-                        Secure access to your banking account
-                    </p>
-
-                </div>
-
-            </section>
-
-        </div>
+            <footer className="auth-page-footer">
+                © 2026 SmartBank demo · Portfolio project · No real money or banking services
+            </footer>
+        </main>
     );
 }
