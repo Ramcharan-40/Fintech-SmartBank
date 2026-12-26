@@ -6,6 +6,8 @@ from google import genai
 from pydantic import BaseModel
 from fastapi.middleware.cors import CORSMiddleware
 from vector_search import search_similar_chunks
+import uuid
+from livekit import api as lk_api
 
 import os
 
@@ -169,10 +171,17 @@ def ask_ai(request: ChatRequest):
     """
 
     # 5. Generate banking answer using Gemini
-    response = client.models.generate_content(
-        model="gemini-2.5-flash",
-        contents=prompt
-    )
+    try:
+        response = client.models.generate_content(
+            model="gemini-2.5-flash",
+            contents=prompt
+        )
+    except Exception as error:
+        print("Gemini API Error:", error)
+        return {
+            "answer": "SmartBank AI is temporarily unavailable. Please try again in a few moments.",
+            "sources": []
+        }
 
     print("\n========== GEMINI RESPONSE ==========\n")
     print(response.text)
@@ -191,3 +200,34 @@ def ask_ai(request: ChatRequest):
             for chunk in relevant_chunks
         ]
     }
+
+class TokenRequest(BaseModel):
+    user_name: str = "SmartBank Customer"
+
+
+@app.post("/livekit-token")
+def create_livekit_token(request: TokenRequest):
+    livekit_url = os.getenv("LIVEKIT_URL")
+    api_key = os.getenv("LIVEKIT_API_KEY")
+    api_secret = os.getenv("LIVEKIT_API_SECRET")
+
+    if not livekit_url or not api_key or not api_secret:
+        return {"error": "LiveKit credentials are not configured."}
+
+    room_name = f"smartbank-call-{uuid.uuid4().hex[:8]}"
+    identity = f"caller-{uuid.uuid4().hex[:6]}"
+
+    token = (
+        lk_api.AccessToken(api_key, api_secret)
+        .with_identity(identity)
+        .with_name(request.user_name)
+        .with_grants(
+            lk_api.VideoGrants(
+                room_join=True,
+                room=room_name,
+            )
+        )
+        .to_jwt()
+    )
+
+    return {"token": token, "url": livekit_url, "room": room_name}

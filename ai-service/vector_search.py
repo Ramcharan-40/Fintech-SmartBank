@@ -5,6 +5,12 @@ from pathlib import Path
 from embedding_service import generate_embedding
 from question_classifier import classify_question
 
+# Load embeddings once at startup instead of reading disk on every request
+EMBEDDINGS_PATH = Path(__file__).parent / "embeddings.json"
+with open(EMBEDDINGS_PATH, "r", encoding="utf-8") as file:
+    STORED_CHUNKS = json.load(file)
+
+
 def cosine_similarity(vector_a, vector_b):
 
     vector_a = np.array(vector_a)
@@ -15,26 +21,24 @@ def cosine_similarity(vector_a, vector_b):
     magnitude_a = np.linalg.norm(vector_a)
     magnitude_b = np.linalg.norm(vector_b)
 
+    if magnitude_a == 0 or magnitude_b == 0:
+        return 0.0
+
     similarity = dot_product / (magnitude_a * magnitude_b)
 
     return float(similarity)
 
-def search_similar_chunks(question, top_k=3,min_similarity=0.55):
+def search_similar_chunks(question, top_k=3, min_similarity=0.55):
     category = classify_question(question)
 
     if category == "unsupported":
         return []
 
-    file_path = Path(__file__).parent / "embeddings.json"
-
-    with open(file_path, "r", encoding="utf-8") as file:
-        stored_chunks = json.load(file)
-
     question_embedding = generate_embedding(question)
 
     results = []
 
-    for chunk in stored_chunks:
+    for chunk in STORED_CHUNKS:
         if chunk["category"] != category:
             continue
 

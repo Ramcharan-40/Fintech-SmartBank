@@ -3,6 +3,7 @@ import { useState } from 'react';
 import AuthPage from './pages/AuthPage';
 import Dashboard from './pages/Dashboard';
 import RagChatBot from './pages/components/RagChatBot';
+import VoiceCallButton from './pages/components/VoiceCallButton';
 import './App.css';
 
 export default function App() {
@@ -27,9 +28,11 @@ export default function App() {
 
   return (
     <>
+
       <Dashboard session={session} onLogout={handleLogout} />
       <div className='bot-container'>
         <RagChatBot />
+        <VoiceCallButton userName={session.user.name} />
       </div>
     </>
   );

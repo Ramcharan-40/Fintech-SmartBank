@@ -1,0 +1,316 @@
+.voice-call-wrap {
+    position: fixed;
+    left: 24px;
+    bottom: 24px;
+    z-index: 10001;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+/* Call button */
+.voice-launcher {
+    position: relative;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: #ffffff;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* ---------- Voice launcher (bottom left), solid with no glass ---------- */
+.voice-launcher {
+    border: 4px solid #ffffff;
+    background: #0a1530;
+    box-shadow:
+        0 10px 24px rgba(10, 21, 48, 0.35),
+        inset 0 2px 3px rgba(255, 255, 255, 0.18),
+        inset 0 -4px 8px rgba(0, 0, 0, 0.3);
+}
+
+.voice-launcher svg {
+    width: 28px;
+    height: 28px;
+    fill: none;
+    stroke: #ffffff;
+    stroke-width: 2;
+    stroke-linecap: round;
+}
+
+/* Soft pulse ring */
+.voice-launcher::after {
+    content: "";
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+    border: 2px solid #0a1530;
+    animation: launcher-pulse 2.4s ease-out infinite;
+    pointer-events: none;
+}
+
+.voice-launcher-label {
+    position: absolute;
+    left: calc(100% + 14px);
+    padding: 8px 12px;
+    border-radius: 10px;
+    background: #0a1530;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    opacity: 0;
+    transform: translateX(-6px);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    pointer-events: none;
+}
+
+.voice-launcher:hover .voice-launcher-label,
+.voice-launcher:focus-visible .voice-launcher-label {
+    opacity: 1;
+    transform: none;
+}
+
+.voice-launcher:disabled {
+    cursor: wait;
+}
+
+.voice-spinner {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    border-top-color: #ffffff;
+    animation: launcher-spin 0.8s linear infinite;
+}
+
+.voice-launcher:not(:disabled):hover {
+    transform: translateY(-4px) scale(1.05);
+}
+
+.voice-launcher:not(:disabled):active {
+    transform: scale(0.96);
+}
+
+.voice-launcher:focus-visible {
+    outline: 3px solid #60a5fa;
+    outline-offset: 3px;
+}
+
+@keyframes launcher-pulse {
+    0% {
+        transform: scale(1);
+        opacity: 0.6;
+    }
+
+    100% {
+        transform: scale(1.45);
+        opacity: 0;
+    }
+}
+
+@keyframes launcher-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (max-width: 480px) {
+    .voice-launcher {
+        width: 58px;
+        height: 58px;
+    }
+
+    .voice-launcher-label {
+        display: none;
+    }
+
+    /* Keep clear of the open chat window */
+    body:has(.chatbot-window) .voice-launcher {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .voice-launcher::after {
+        animation: none;
+    }
+}
+
+.voice-call-error {
+    margin-bottom: 8px;
+    max-width: min(320px, calc(100vw - 32px));
+    background: #fef2f2;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+    padding: 8px 12px;
+    border-radius: 10px;
+    font-size: 12px;
+}
+
+/* Small widget: ball, timer, cancel */
+.voice-widget {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    animation: voice-pop 0.35s ease-out;
+}
+
+/* Outer ball grows and shrinks with sound */
+.voice-orb {
+    --level: 0;
+    width: 110px;
+    height: 110px;
+    margin: 12px;
+    transform: scale(calc(1 + var(--level) * 0.35));
+    transition: transform 0.12s ease-out;
+}
+
+/* Inner ball keeps a gentle idle animation */
+.voice-orb-core {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    overflow: hidden;
+    background: #1c2a4d;
+    box-shadow: 0 8px 30px rgba(2, 194, 124, 0.5);
+    animation: voice-breathe 3s ease-in-out infinite;
+}
+
+.voice-orb-core::before {
+    content: "";
+    position: absolute;
+    inset: -40%;
+    background:
+        radial-gradient(circle at 30% 65%, #ffffff 0 10%, transparent 34%),
+        radial-gradient(circle at 70% 35%, #d9f7ea 0 8%, transparent 30%),
+        radial-gradient(circle at 65% 72%, #02c27c 0 14%, transparent 38%),
+        radial-gradient(circle at 32% 30%, #0a1530 0 12%, transparent 40%);
+    filter: blur(8px);
+    animation: voice-swirl 6s linear infinite;
+}
+
+.voice-orb.is-connecting .voice-orb-core {
+    filter: grayscale(1);
+    animation-duration: 1s;
+}
+
+.voice-timer {
+    background: var(--navy, #0a1530);
+    color: #ffffff;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.voice-cancel {
+    width: 44px;
+    height: 44px;
+    border: none;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: #dc2626;
+    color: #ffffff;
+    cursor: pointer;
+    box-shadow: 0 8px 18px rgba(220, 38, 38, 0.35);
+}
+
+.voice-cancel:hover {
+    background: #b91c1c;
+}
+
+.voice-cancel svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+}
+
+@keyframes voice-pop {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.6);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes voice-breathe {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.06);
+    }
+}
+
+@keyframes voice-swirl {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (max-width: 480px) {
+    .voice-call-wrap {
+        left: 12px;
+        bottom: 12px;
+    }
+}
+
+/* ---------- Minimal SmartBank theme ---------- */
+.voice-launcher {
+    border: none;
+    background: #0a1530;
+    box-shadow: 0 8px 24px rgba(10, 21, 48, 0.22);
+}
+
+.voice-launcher::after {
+    display: none;
+}
+
+.voice-launcher:not(:disabled):hover {
+    transform: translateY(-2px);
+}
+
+.voice-launcher:focus-visible {
+    outline-color: #02c27c;
+}
+
+.voice-orb {
+    width: 96px;
+    height: 96px;
+}
+
+.voice-orb-core {
+    box-shadow: 0 8px 24px rgba(2, 194, 124, 0.25);
+}
+
+.voice-timer {
+    background: #ffffff;
+    color: #0a1530;
+    border: 1px solid #e8ecf2;
+}
+
+.voice-cancel {
+    background: #ffffff;
+    color: #0a1530;
+    border: 1px solid #e8ecf2;
+    box-shadow: 0 6px 18px rgba(10, 21, 48, 0.1);
+}
+
+.voice-cancel:hover {
+    background: #f1f5f9;
+}
