@@ -1,0 +1,6 @@
+flowchart TB
+  USER[Browser / User] --> VERCEL[Vercel: React Frontend]
+  VERCEL --> RENDERBE[Render: Express Backend]
+  RENDERBE --> NEON[(Neon PostgreSQL)]
+  VERCEL --> RENDERAI[Render: FastAPI AI Service]
+  RENDERAI --> GEMINI[Google Gemini API]

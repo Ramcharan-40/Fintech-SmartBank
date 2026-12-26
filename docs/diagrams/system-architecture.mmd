@@ -1,0 +1,8 @@
+flowchart TB
+  U[Customer / User] --> FE[React + Vite Frontend]
+  FE -->|Banking API requests| BE[Node.js + Express Backend]
+  BE --> DB[(Neon PostgreSQL)]
+  FE -->|Chat request| AI[Python + FastAPI RAG Service]
+  AI -->|Retrieved context + prompt| LLM[Google Gemini 2.5 Flash]
+  DOC[SmartBank Policy PDFs] --> ING[PDF processing and embeddings]
+  ING --> AI

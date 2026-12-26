@@ -1,0 +1,15 @@
+erDiagram
+  USERS ||--o{ ACCOUNTS : owns
+  ACCOUNTS ||--o{ TRANSACTIONS : sends
+  ACCOUNTS ||--o{ TRANSACTIONS : receives
+  USERS { int id PK }
+  ACCOUNTS { int id PK
+    int user_id FK
+    decimal balance
+  }
+  TRANSACTIONS { int id PK
+    int sender_account_id FK
+    int receiver_account_id FK
+    decimal amount
+    string status
+  }

@@ -1,0 +1,11 @@
+flowchart TD
+  PDF[Policy PDFs] --> EXTRACT[PDF Text Extraction]
+  EXTRACT --> CHUNK[Chunking: 800 size / 100 overlap]
+  CHUNK --> EMB[Embedding Generation: 3072 dimensions]
+  EMB --> STORE[embeddings.json: 33 chunks]
+  Q[User Question] --> CLASS[Question Classification]
+  CLASS --> SEARCH[Cosine Similarity Search: threshold 0.55]
+  STORE --> SEARCH
+  SEARCH --> CONTEXT[Relevant Context]
+  CONTEXT --> GEMINI[Google Gemini 2.5 Flash]
+  GEMINI --> ANSWER[Answer + Source Document / Page]

@@ -1,0 +1,8 @@
+flowchart LR
+  U[User] --> FE[React + Vite Application]
+  FE --> AUTH[Login / Signup]
+  FE --> DASH[Banking Dashboard]
+  FE --> TX[Transfers and Transaction History]
+  FE --> CHAT[RAG Chatbot]
+  DASH --> API[Backend API]
+  CHAT --> AI[FastAPI AI Service]

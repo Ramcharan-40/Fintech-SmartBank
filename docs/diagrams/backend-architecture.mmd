@@ -1,0 +1,7 @@
+flowchart LR
+  FE[React Frontend] --> API[Express.js API Server]
+  API --> AUTH[JWT Authentication / bcrypt Password Hashing]
+  API --> BANK[Account and Transfer Operations]
+  API --> TX[Transaction History and Status]
+  BANK --> DB[(Neon PostgreSQL)]
+  TX --> DB
