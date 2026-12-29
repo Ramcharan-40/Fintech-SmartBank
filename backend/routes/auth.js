@@ -3,8 +3,60 @@ const express = require('express');
 const bcrypt = require('bcrypt');
 const jwt = require('jsonwebtoken');
 const pool = require('../db/pool');
+const authMiddleware = require('../middleware/auth');
 
 const router = express.Router();
+
+// GET /api/auth/users - List all users with their account numbers and avatars
+router.get('/users', authMiddleware, async (req, res) => {
+    try {
+        const result = await pool.query(
+            `SELECT u.id, u.name, u.email, u.avatar_url, a.account_number
+             FROM users u
+             JOIN accounts a ON u.id = a.user_id
+             WHERE u.id != $1
+             ORDER BY u.name ASC`,
+            [req.userId]
+        );
+        res.json(result.rows);
+    } catch (error) {
+        console.error('Search error:', error.message);
+        res.status(500).json({ error: 'Server error fetching users' });
+    }
+});
+
+// PUT /api/auth/profile - Update current user's profile photo / avatar
+router.put('/profile', authMiddleware, async (req, res) => {
+    const { avatar_url } = req.body;
+
+    if (
+        avatar_url !== null &&
+        avatar_url !== '' &&
+        (typeof avatar_url !== 'string' ||
+            (!avatar_url.startsWith('data:image/') && !avatar_url.startsWith('https://')))
+    ) {
+        return res.status(400).json({ error: 'Invalid image format' });
+    }
+
+    try {
+        const result = await pool.query(
+            `UPDATE users
+             SET avatar_url = $1
+             WHERE id = $2
+             RETURNING id, name, email, avatar_url, created_at`,
+            [avatar_url || null, req.userId]
+        );
+
+        if (result.rows.length === 0) {
+            return res.status(404).json({ error: 'User not found' });
+        }
+
+        res.json({ user: result.rows[0] });
+    } catch (err) {
+        console.error('Profile update error:', err.message);
+        res.status(500).json({ error: 'Server error updating profile photo' });
+    }
+});
 
 // POST /api/auth/signup
 router.post('/signup', async (req, res) => {
@@ -25,7 +77,7 @@ router.post('/signup', async (req, res) => {
         const userResult = await client.query(
             `INSERT INTO users (name, email, password_hash)
        VALUES ($1, $2, $3)
-       RETURNING id, name, email, created_at`,
+       RETURNING id, name, email, avatar_url, created_at`,
             [name.trim(), email.trim().toLowerCase(), passwordHash]
         );
         const user = userResult.rows[0];
@@ -80,7 +132,7 @@ router.post('/login', async (req, res) => {
 
     try {
         const userResult = await pool.query(
-            'SELECT id, name, email, password_hash FROM users WHERE email = $1',
+            'SELECT id, name, email, avatar_url, password_hash FROM users WHERE email = $1',
             [email.trim().toLowerCase()]
         );
         const user = userResult.rows[0];
@@ -111,6 +163,7 @@ router.post('/login', async (req, res) => {
                 id: user.id,
                 name: user.name,
                 email: user.email,
+                avatar_url: user.avatar_url,
             },
             account: accountResult.rows[0],
         });

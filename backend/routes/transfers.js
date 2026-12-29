@@ -35,8 +35,10 @@ router.get('/', authMiddleWare, async (req, res) => {
      t.created_at,
      fa.account_number AS from_account_number,
      fu.name           AS from_name,
+     fu.avatar_url     AS from_avatar_url,
      ta.account_number AS to_account_number,
-     tu.name           AS to_name
+     tu.name           AS to_name,
+     tu.avatar_url     AS to_avatar_url
    FROM transactions t
    LEFT JOIN accounts fa ON t.from_account_id = fa.id
    LEFT JOIN users    fu ON fa.user_id = fu.id

@@ -2,12 +2,13 @@ import { useEffect, useState } from 'react';
 import BalancePage from './BalancePage';
 import TransferPage from './TransferPage';
 import TransactionsPage from './TransactionPage';
+import ProfilePage from './ProfilePage';
 
 import './Dashboard.css';
 
 const API_URL = import.meta.env.VITE_API_URL.replace(/\/+$/, '');
 
-export default function Dashboard({ session, onLogout }) {
+export default function Dashboard({ session, onLogout, onUserUpdate }) {
     const [activePage, setActivePage] = useState('balance');
     const [account, setAccount] = useState(session.account);
     const [transactions, setTransactions] = useState([]);
@@ -65,10 +66,29 @@ export default function Dashboard({ session, onLogout }) {
                     >
                         History
                     </button>
+                    <button
+                        className={`dash-tab ${activePage === 'profile' ? 'active' : ''}`}
+                        onClick={() => setActivePage('profile')}
+                    >
+                        Profile
+                    </button>
                 </div>
 
                 <div className="dash-nav-right">
-                    <span>{session.user.name}</span>
+                    <button
+                        type="button"
+                        className={`dash-user-btn ${activePage === 'profile' ? 'active' : ''}`}
+                        onClick={() => setActivePage('profile')}
+                    >
+                        <span className="dash-nav-avatar">
+                            {session.user.avatar_url ? (
+                                <img src={session.user.avatar_url} alt={session.user.name} />
+                            ) : (
+                                session.user.name.charAt(0).toUpperCase()
+                            )}
+                        </span>
+                        <span className="dash-user-name">{session.user.name}</span>
+                    </button>
                     <button onClick={onLogout} className="dash-logout">Log out</button>
                 </div>
             </nav>
@@ -80,6 +100,13 @@ export default function Dashboard({ session, onLogout }) {
                 )}
                 {activePage === 'transactions' && (
                     <TransactionsPage transactions={transactions} accountId={account?.id} />
+                )}
+                {activePage === 'profile' && (
+                    <ProfilePage
+                        session={session}
+                        account={account}
+                        onUserUpdate={onUserUpdate}
+                    />
                 )}
             </main>
 

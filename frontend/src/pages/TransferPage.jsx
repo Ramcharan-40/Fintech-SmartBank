@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import UserSearch from './components/UserSearch';
 import './TransferPage.css'
 
 const API_URL = import.meta.env.VITE_API_URL.replace(/\/+$/, '');
@@ -10,6 +11,10 @@ export default function TransferPage({ token, onTransferSuccess }) {
     const [message, setMessage] = useState('');
     const [error, setError] = useState('');
     const [loading, setLoading] = useState(false);
+
+    function handleSelectUser(user) {
+        setToAccountNumber(user.account_number);
+    }
 
     async function handleSubmit(e) {
         e.preventDefault();
@@ -52,6 +57,7 @@ export default function TransferPage({ token, onTransferSuccess }) {
             {error && <p className="dash-msg-err">{error}</p>}
 
             <form onSubmit={handleSubmit} className="dash-form">
+                <UserSearch token={token} onSelectUser={handleSelectUser} />
                 <div className="dash-row">
                     <div className="dash-field">
                         <label>Receiver account #</label>

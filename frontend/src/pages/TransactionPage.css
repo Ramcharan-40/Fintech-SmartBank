@@ -35,6 +35,32 @@
     border-bottom: none;
 }
 
+.tx-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.tx-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: #eff6ff;
+    color: var(--blue);
+    display: grid;
+    place-items: center;
+    font-size: 13px;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.tx-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
 .tx-title {
     font-weight: 500;
     color: var(--navy);

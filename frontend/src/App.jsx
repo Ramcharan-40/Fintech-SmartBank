@@ -22,6 +22,12 @@ export default function App() {
     setSession(null);
   }
 
+  function handleUserUpdate(updatedUser) {
+    const nextSession = { ...session, user: { ...session.user, ...updatedUser } };
+    localStorage.setItem('smartbank_session', JSON.stringify(nextSession));
+    setSession(nextSession);
+  }
+
   if (!session) {
     return <AuthPage onAuthSuccess={handleAuthSuccess} />;
   }
@@ -29,7 +35,11 @@ export default function App() {
   return (
     <>
 
-      <Dashboard session={session} onLogout={handleLogout} />
+      <Dashboard
+        session={session}
+        onLogout={handleLogout}
+        onUserUpdate={handleUserUpdate}
+      />
       <div className='bot-container'>
         <RagChatBot />
         <VoiceCallButton userName={session.user.name} />
