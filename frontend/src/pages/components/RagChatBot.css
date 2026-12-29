@@ -170,15 +170,29 @@
     background-color: #1c2a4d;
 }
 
-@media (max-width: 480px) {
+@media (max-width: 768px) {
     .chatbot-container {
         right: 12px;
-        bottom: 12px;
+        bottom: 76px;
     }
 
     .chatbot-window {
         width: calc(100vw - 24px);
-        height: 70vh;
+        height: min(460px, calc(100dvh - 150px));
+    }
+
+    .chat-bubble {
+        width: 54px;
+        height: 54px;
+    }
+
+    .chat-greeting {
+        max-width: min(220px, calc(100vw - 96px));
+    }
+
+    /* Hide greeting bubble while voice call orb is active */
+    body:has(.voice-widget) .chat-greeting {
+        display: none;
     }
 }
 

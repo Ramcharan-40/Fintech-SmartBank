@@ -1,8 +1,9 @@
 .voice-call-wrap {
     position: fixed;
-    left: 24px;
-    bottom: 24px;
-    z-index: 10001;
+    right: 24px;
+    bottom: 102px;
+    left: auto;
+    z-index: 9998;
     font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
@@ -51,7 +52,8 @@
 
 .voice-launcher-label {
     position: absolute;
-    left: calc(100% + 14px);
+    right: calc(100% + 14px);
+    left: auto;
     padding: 8px 12px;
     border-radius: 10px;
     background: #0a1530;
@@ -60,7 +62,7 @@
     font-weight: 600;
     white-space: nowrap;
     opacity: 0;
-    transform: translateX(-6px);
+    transform: translateX(6px);
     transition: opacity 0.2s ease, transform 0.2s ease;
     pointer-events: none;
 }
@@ -115,18 +117,24 @@
     }
 }
 
-@media (max-width: 480px) {
+/* Hide voice launcher when chat window is open so they never overlap */
+body:has(.chatbot-window) .voice-call-wrap {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .voice-call-wrap {
+        left: 12px;
+        right: auto;
+        bottom: 76px;
+    }
+
     .voice-launcher {
-        width: 58px;
-        height: 58px;
+        width: 54px;
+        height: 54px;
     }
 
     .voice-launcher-label {
-        display: none;
-    }
-
-    /* Keep clear of the open chat window */
-    body:has(.chatbot-window) .voice-launcher {
         display: none;
     }
 }
@@ -263,12 +271,7 @@
     }
 }
 
-@media (max-width: 480px) {
-    .voice-call-wrap {
-        left: 12px;
-        bottom: 12px;
-    }
-}
+/* Mobile voice spacing handled above in max-width: 768px block */
 
 /* ---------- Minimal SmartBank theme ---------- */
 .voice-launcher {

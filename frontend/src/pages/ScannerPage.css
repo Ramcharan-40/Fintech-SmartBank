@@ -1,0 +1,109 @@
+.scan-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.scan-header h2 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--navy);
+}
+
+.scan-header p {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 4px;
+}
+
+.scan-msg {
+    font-size: 12px;
+    padding: 8px 12px;
+    border-radius: 8px;
+}
+
+.scan-msg.ok {
+    color: var(--emerald-dark);
+    background: #e6fbf2;
+    border: 1px solid #a7f3d0;
+}
+
+.scan-msg.err {
+    color: #b91c1c;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+}
+
+.scan-viewport-wrap {
+    position: relative;
+    width: 100%;
+    max-width: 360px;
+    margin: 0 auto;
+    min-height: 260px;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.scan-viewport {
+    width: 100%;
+}
+
+.scan-viewport video {
+    border-radius: 12px;
+}
+
+.scan-placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    color: var(--muted);
+    font-size: 13px;
+    pointer-events: none;
+}
+
+.scan-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.scan-btn {
+    padding: 9px 16px;
+    border: 1px solid var(--input-border);
+    border-radius: 8px;
+    background: #ffffff;
+    color: var(--navy);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.scan-btn.primary {
+    background: var(--blue);
+    border-color: var(--blue);
+    color: #ffffff;
+}
+
+.scan-btn.primary:hover {
+    background: var(--blue-hover);
+}
+
+.scan-btn.stop {
+    background: #dc2626;
+    border-color: #dc2626;
+    color: #ffffff;
+}

@@ -22,7 +22,6 @@ function resizeImageToDataUrl(file, size = 160) {
                 canvas.height = size;
                 const ctx = canvas.getContext('2d');
 
-                // Center-crop to a clean square
                 const minSide = Math.min(img.width, img.height);
                 const sx = (img.width - minSide) / 2;
                 const sy = (img.height - minSide) / 2;
@@ -39,6 +38,7 @@ function resizeImageToDataUrl(file, size = 160) {
 export default function ProfilePage({ session, account, onUserUpdate }) {
     const { user, token } = session;
     const fileInputRef = useRef(null);
+    const [flipped, setFlipped] = useState(false);
     const [saving, setSaving] = useState(false);
     const [status, setStatus] = useState('');
     const [error, setError] = useState('');
@@ -104,98 +104,132 @@ export default function ProfilePage({ session, account, onUserUpdate }) {
     }
 
     return (
-        <section className="profile-card">
-            <div className="profile-header">
-                <div className="profile-photo-container">
-                    {user.avatar_url ? (
-                        <img src={user.avatar_url} alt={user.name} className="profile-photo" />
-                    ) : (
-                        <div className="profile-photo-placeholder">{initial}</div>
-                    )}
-                </div>
-
-                <div className="profile-photo-actions">
-                    <input
-                        ref={fileInputRef}
-                        type="file"
-                        accept="image/*"
-                        onChange={handleFileChange}
-                        hidden
-                    />
-                    <button
-                        type="button"
-                        className="photo-btn primary"
-                        disabled={saving}
-                        onClick={() => fileInputRef.current?.click()}
-                    >
-                        {saving ? 'Saving...' : 'Upload photo'}
-                    </button>
-                    {user.avatar_url && (
+        <div className="flip-scene">
+            <div className={`flip-card ${flipped ? 'is-flipped' : ''}`}>
+                {/* FRONT SIDE — Profile Information */}
+                <section className="flip-face flip-front">
+                    <div className="flip-top-row">
+                        <span className="flip-badge">Profile Card</span>
                         <button
                             type="button"
-                            className="photo-btn"
-                            disabled={saving}
-                            onClick={() => saveAvatar(null)}
+                            className="flip-toggle-btn"
+                            onClick={() => setFlipped(true)}
                         >
-                            Remove
+                            Show QR ↻
                         </button>
-                    )}
-                </div>
-
-                <div className="avatar-presets">
-                    <span className="preset-label">Or pick an avatar:</span>
-                    <div className="preset-list">
-                        {presetAvatars.map((avatar, index) => (
-                            <button
-                                key={index}
-                                type="button"
-                                className={`preset-btn ${user.avatar_url === avatar ? 'selected' : ''}`}
-                                disabled={saving}
-                                onClick={() => saveAvatar(avatar)}
-                                title="Use this avatar"
-                            >
-                                <img src={avatar} alt={`Avatar ${index + 1}`} />
-                            </button>
-                        ))}
                     </div>
-                </div>
 
-                {status && <p className="profile-msg ok">{status}</p>}
-                {error && <p className="profile-msg err">{error}</p>}
+                    <div className="profile-header">
+                        <div className="profile-photo-container">
+                            {user.avatar_url ? (
+                                <img src={user.avatar_url} alt={user.name} className="profile-photo" />
+                            ) : (
+                                <div className="profile-photo-placeholder">{initial}</div>
+                            )}
+                        </div>
 
-                <h2 className="profile-name">{user.name}</h2>
-                <p className="profile-tagline">Verified Account</p>
+                        <div className="profile-photo-actions">
+                            <input
+                                ref={fileInputRef}
+                                type="file"
+                                accept="image/*"
+                                onChange={handleFileChange}
+                                hidden
+                            />
+                            <button
+                                type="button"
+                                className="photo-btn primary"
+                                disabled={saving}
+                                onClick={() => fileInputRef.current?.click()}
+                            >
+                                {saving ? 'Saving...' : 'Upload photo'}
+                            </button>
+                            {user.avatar_url && (
+                                <button
+                                    type="button"
+                                    className="photo-btn"
+                                    disabled={saving}
+                                    onClick={() => saveAvatar(null)}
+                                >
+                                    Remove
+                                </button>
+                            )}
+                        </div>
+
+                        <div className="avatar-presets">
+                            <span className="preset-label">Or pick an avatar:</span>
+                            <div className="preset-list">
+                                {presetAvatars.map((avatar, index) => (
+                                    <button
+                                        key={index}
+                                        type="button"
+                                        className={`preset-btn ${user.avatar_url === avatar ? 'selected' : ''}`}
+                                        disabled={saving}
+                                        onClick={() => saveAvatar(avatar)}
+                                        title="Use this avatar"
+                                    >
+                                        <img src={avatar} alt={`Avatar ${index + 1}`} />
+                                    </button>
+                                ))}
+                            </div>
+                        </div>
+
+                        {status && <p className="profile-msg ok">{status}</p>}
+                        {error && <p className="profile-msg err">{error}</p>}
+
+                        <h2 className="profile-name">{user.name}</h2>
+                        <p className="profile-tagline">Verified Account</p>
+                    </div>
+
+                    <div className="profile-details">
+                        <div className="detail-item">
+                            <span className="detail-label">Gmail</span>
+                            <span className="detail-value">{user.email}</span>
+                        </div>
+                        <div className="detail-item">
+                            <span className="detail-label">Phone Number</span>
+                            <span className="detail-value">{phoneNumber}</span>
+                        </div>
+                        <div className="detail-item">
+                            <span className="detail-label">Account Number</span>
+                            <span className="detail-value">{account?.account_number}</span>
+                        </div>
+                    </div>
+                </section>
+
+                {/* BACK SIDE — QR Code */}
+                <section className="flip-face flip-back">
+                    <div className="flip-top-row">
+                        <span className="flip-badge dark">SmartBank Pay QR</span>
+                        <button
+                            type="button"
+                            className="flip-toggle-btn dark"
+                            onClick={() => setFlipped(false)}
+                        >
+                            ↻ Profile
+                        </button>
+                    </div>
+
+                    <div className="qr-back-body">
+                        <div className="qr-container">
+                            <QRCodeCanvas
+                                value={accountInfo}
+                                size={200}
+                                bgColor="#ffffff"
+                                fgColor="#0a1628"
+                                level="H"
+                                includeMargin={true}
+                            />
+                        </div>
+
+                        <div className="qr-back-meta">
+                            <h3>{user.name}</h3>
+                            <p className="qr-account-no">{account?.account_number}</p>
+                            <p className="qr-hint">Scan this QR code to send money instantly</p>
+                        </div>
+                    </div>
+                </section>
             </div>
-
-            <div className="profile-details">
-                <div className="detail-item">
-                    <span className="detail-label">Gmail</span>
-                    <span className="detail-value">{user.email}</span>
-                </div>
-                <div className="detail-item">
-                    <span className="detail-label">Phone Number</span>
-                    <span className="detail-value">{phoneNumber}</span>
-                </div>
-                <div className="detail-item">
-                    <span className="detail-label">Account Number</span>
-                    <span className="detail-value">{account?.account_number}</span>
-                </div>
-            </div>
-
-            <div className="qr-section">
-                <h3>My QR Code</h3>
-                <p>Scan to send money</p>
-                <div className="qr-container">
-                    <QRCodeCanvas
-                        value={accountInfo}
-                        size={180}
-                        bgColor="#ffffff"
-                        fgColor="#0a1628"
-                        level="H"
-                        includeMargin={true}
-                    />
-                </div>
-            </div>
-        </section>
+        </div>
     );
 }

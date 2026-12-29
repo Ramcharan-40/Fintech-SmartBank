@@ -12,6 +12,7 @@
   "dependencies": {
     "@livekit/components-react": "^2.9.26",
     "@tailwindcss/vite": "^4.3.5",
+    "html5-qrcode": "^2.3.9",
     "livekit-client": "^2.26.3",
     "qrcode.react": "^4.2.0",
     "react": "^19.3.1",

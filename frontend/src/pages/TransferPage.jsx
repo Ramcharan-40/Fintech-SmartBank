@@ -1,16 +1,22 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import UserSearch from './components/UserSearch';
 import './TransferPage.css'
 
 const API_URL = import.meta.env.VITE_API_URL.replace(/\/+$/, '');
 
-export default function TransferPage({ token, onTransferSuccess }) {
-    const [toAccountNumber, setToAccountNumber] = useState('');
+export default function TransferPage({ token, onTransferSuccess, initialAccountNumber = '' }) {
+    const [toAccountNumber, setToAccountNumber] = useState(initialAccountNumber);
     const [amount, setAmount] = useState('');
     const [description, setDescription] = useState('');
     const [message, setMessage] = useState('');
     const [error, setError] = useState('');
     const [loading, setLoading] = useState(false);
+
+    useEffect(() => {
+        if (initialAccountNumber) {
+            setToAccountNumber(initialAccountNumber);
+        }
+    }, [initialAccountNumber]);
 
     function handleSelectUser(user) {
         setToAccountNumber(user.account_number);
